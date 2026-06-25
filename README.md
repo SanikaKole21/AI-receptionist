@@ -87,45 +87,7 @@ The automation workflow:
 
 ---
 
-## 📷 Project Screenshots
 
-### ElevenLabs Conversation Flow
-
-> Add screenshot here
-
-![ElevenLabs Workflow](assets/elevenlabs-workflow.png)
-
----
-
-### n8n Automation Workflow
-
-> Add screenshot here
-
-![n8n Workflow](assets/n8n-workflow.png)
-
----
-
-### Booking Confirmation
-
-> Add screenshot here
-
-![Booking](assets/booking.png)
-
----
-
-## 🎥 Demo
-
-Add your demo video here.
-
-Example:
-
-https://github.com/your-demo-link
-
-or
-
-YouTube Demo
-
----
 
 ## 📁 Repository Structure
 
