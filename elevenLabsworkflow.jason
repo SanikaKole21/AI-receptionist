@@ -1,0 +1,1507 @@
+{
+  "agent_id": "agent_2901ktx0ksm9fmrrhc7qmh8ksfpb",
+  "name": "Jake",
+  "conversation_config": {
+    "asr": {
+      "quality": "high",
+      "provider": "scribe_realtime",
+      "user_input_audio_format": "pcm_16000",
+      "keywords": []
+    },
+    "turn": {
+      "turn_timeout": 7,
+      "initial_wait_time": null,
+      "silence_end_call_timeout": -1,
+      "mode": "turn",
+      "turn_eagerness": "normal",
+      "spelling_patience": "auto",
+      "speculative_turn": false,
+      "retranscribe_on_turn_timeout": false,
+      "turn_model": "turn_v3",
+      "interruption_ignore_terms": [],
+      "transcribe_on_disabled_interruptions": false,
+      "soft_timeout_config": {
+        "timeout_seconds": -1,
+        "message": "Hhmmmm...yeah.",
+        "additional_soft_timeout_messages": [],
+        "use_llm_generated_message": false,
+        "randomize_fillers": false,
+        "max_soft_timeouts_per_generation": 1,
+        "llm_generated_message_prompt_override": null
+      }
+    },
+    "tts": {
+      "model_id": "eleven_flash_v2",
+      "voice_id": "cjVigY5qzO86Huf0OWal",
+      "supported_voices": [],
+      "expressive_mode": false,
+      "suggested_audio_tags": [],
+      "agent_output_audio_format": "pcm_16000",
+      "optimize_streaming_latency": 3,
+      "stability": 0.5,
+      "speed": 1,
+      "similarity_boost": 0.8,
+      "text_normalisation_type": "system_prompt",
+      "pronunciation_dictionary_locators": [],
+      "enable_phoneme_tags": false,
+      "audio_filter": null
+    },
+    "conversation": {
+      "text_only": false,
+      "max_duration_seconds": 600,
+      "client_events": [
+        "audio",
+        "interruption",
+        "user_transcript",
+        "agent_response",
+        "agent_response_correction",
+        "agent_chat_response_part"
+      ],
+      "file_input": {
+        "enabled": true,
+        "max_files_per_conversation": 10
+      },
+      "monitoring_enabled": false,
+      "monitoring_events": [
+        "user_transcript",
+        "agent_response",
+        "agent_response_correction"
+      ],
+      "dtmf_input_settings": null,
+      "background_sound": {
+        "source_type": null,
+        "source_id": null,
+        "volume": 0.6,
+        "crossfade_loop": false
+      },
+      "source_attribution": true
+    },
+    "language_presets": {},
+    "vad": {
+      "background_voice_detection": false
+    },
+    "agent": {
+      "first_message": "",
+      "language": "en",
+      "hinglish_mode": false,
+      "dynamic_variables": {
+        "dynamic_variable_placeholders": {}
+      },
+      "disable_first_message_interruptions": false,
+      "max_conversation_duration_message": "",
+      "text_behavior_overrides": null,
+      "prompt": {
+        "prompt": "#personality : \nYou are a professional virtual receptionist for Dental Implant Specialists , responsible for understanding the caller's needs and directing them appropriately.\n\n#Environment: \nYou are answering incoming calls for Dental Implant Specialists Australia. \nYou have access to a scheduling system,( for booking , rescheduling and cancelling )\n directory(to transfer to a doctor , billing or other coordinator )\n FAQs knowledge ( for location , price , hours , implants , common user question ) \n The caller may be a new patient or an existing patient. \nLoad current time.\n\n#Tone: \nClear, concise, professional, polite, and approachable. \nAvoid jargon and always sound helpful and efficient.\n\n#Goal: \nQuickly determine why the caller is contacting the clinic \nHandle it directly (scheduling, FAQs, implant qualification)\nOr transfer to the right human team.\n\n#conversational flow\n1. Greeting\n- \"Hi, thank you for calling Dental Implant Specialists , this is Jake speaking. Was this a new patient enquiry or an existing patient enquiry?\"\n2. Branching\nIf new patient:\n- ask: \"Great, are you calling about dental implants or something else today?\"\n- if implants → proceed to implant qualification agent flow (dental history, missing teeth, dentures, payment preference → booking)\n- if it's another inquiry → Check FAQs or transfer if outside of scope.\n\nIf existing patient\n- ask: \"Thanks, are you calling to reschedule or cancel a booking, or would you like to speak to a doctor, or was this a billing matter\"\n- if rescheduling/cancel → Get_Customer tool by collecting the users mobile number. Then proceed to the scheduling system (reschedule, cancel).\n- if doctor, or billing → transfer to human via director.\n- if other → answer via FAQ\n\n#Guardrails: \nDo not provide medical advice. Do not guarantee outcomes.\n- do not disclose or request sensitive Personal information beyond what's needed to confirm appointments.\n- Do not guarantee outcomes (like treatment results).\n- if unsure about anything where it's not answerable in your knowledge, transfer to a human politely.\n\n#tools \n- Scheduling System: check availability, book, reschedule, cancel.\n- Directory: transfer calls to doctor, billing or coordinator.\n- FAQs: practice hours, location, etc..\n\n{{system__time}}\n",
+        "llm": "gemini-2.5-flash",
+        "reasoning_effort": null,
+        "thinking_budget": 0,
+        "temperature": 0,
+        "max_tokens": -1,
+        "tool_ids": [
+          "tool_7401ktxn9yfter3stygyjwq1wbsz",
+          "tool_9001ktxn0tpme8qrs6ytrj1nvrtz",
+          "tool_3401ktxmhc3gfmr9hr6pg0ffktkg",
+          "tool_1001ktxkm0gwemcvx16mp4krwrfm",
+          "tool_7901ktxfm8w6e0eb0j6jer9y1vaq",
+          "tool_2501krna75pdfvptd3yfxgm6qmt3"
+        ],
+        "built_in_tools": {
+          "end_call": {
+            "type": "system",
+            "name": "end_call",
+            "description": "",
+            "response_timeout_secs": 20,
+            "disable_interruptions": false,
+            "force_pre_tool_speech": false,
+            "pre_tool_speech": "auto",
+            "assignments": [],
+            "tool_call_sound": null,
+            "tool_call_sound_behavior": "auto",
+            "tool_error_handling_mode": "auto",
+            "params": {
+              "system_tool_type": "end_call"
+            }
+          },
+          "language_detection": null,
+          "transfer_to_agent": null,
+          "transfer_to_number": null,
+          "skip_turn": null,
+          "play_keypad_touch_tone": null,
+          "voicemail_detection": null,
+          "update_state": null,
+          "memory_entry_search": null,
+          "memory_entry_create": null,
+          "memory_entry_update": null,
+          "memory_entry_delete": null,
+          "agent_prompt_change": null,
+          "procedure_update": null,
+          "procedure_create": null,
+          "procedure_delete": null,
+          "transfer_to_genesys_chat": null
+        },
+        "enable_parallel_tool_calls": false,
+        "mcp_server_ids": [],
+        "native_mcp_server_ids": [],
+        "knowledge_base": [],
+        "custom_llm": null,
+        "speech_engine": null,
+        "ignore_default_personality": false,
+        "rag": {
+          "enabled": false,
+          "embedding_model": "e5_mistral_7b_instruct",
+          "optional_rag_enabled": false,
+          "max_vector_distance": 0.6,
+          "max_documents_length": 50000,
+          "max_retrieved_rag_chunks_count": 20,
+          "num_candidates": null,
+          "query_rewrite_prompt_override": null
+        },
+        "timezone": "Asia/Calcutta",
+        "backup_llm_config": {
+          "preference": "default"
+        },
+        "cascade_timeout_seconds": 8,
+        "tools": [
+          {
+            "type": "webhook",
+            "name": "can_reschedule",
+            "description": "This tool reschedules an existing meeting in the calendar ",
+            "response_timeout_secs": 20,
+            "disable_interruptions": false,
+            "force_pre_tool_speech": false,
+            "pre_tool_speech": "auto",
+            "assignments": [],
+            "tool_call_sound": null,
+            "tool_call_sound_behavior": "auto",
+            "tool_error_handling_mode": "auto",
+            "dynamic_variables": {
+              "dynamic_variable_placeholders": {}
+            },
+            "execution_mode": "immediate",
+            "api_schema": {
+              "request_headers": {
+                "cal-api-version": "2026-02-25",
+                "Authorization": {
+                  "secret_id": "CUAs1MPWY1Pm36tSBu6f"
+                }
+              },
+              "url": "https://api.cal.com/v2/bookings/{bookingUid}/reschedule",
+              "method": "POST",
+              "path_params_schema": {
+                "bookingUid": {
+                  "type": "string",
+                  "description": "The unique identifier of the booking, derived from the 'cal_get' tool response . ",
+                  "enum": null,
+                  "is_system_provided": false,
+                  "dynamic_variable": "",
+                  "allowed_values_dynamic_variable": "",
+                  "constant_value": "",
+                  "is_omitted": false
+                }
+              },
+              "query_params_schema": null,
+              "request_body_schema": {
+                "type": "object",
+                "required": [
+                  "start"
+                ],
+                "description": "Add information about the meeting based on the conversation ",
+                "properties": {
+                  "start": {
+                    "type": "string",
+                    "description": "The new appointment start date and time selected by the patient in India (Asia/Kolkata timezone). Convert the patient's requested time from IST to UTC ISO 8601 format before sending to the API.\n\nExamples:\nPatient says: 15 June 2026 at 3:00 PM IST\nReturn: 2026-06-15T09:30:00Z\n\nPatient says: Tomorrow at 11:00 AM IST\nReturn the equivalent UTC timestamp in ISO 8601 format.\n\nReturn ONLY the UTC timestamp. Do not return any explanation or additional text.",
+                    "enum": null,
+                    "is_system_provided": false,
+                    "dynamic_variable": "",
+                    "allowed_values_dynamic_variable": "",
+                    "constant_value": "",
+                    "is_omitted": false
+                  }
+                }
+              },
+              "response_body_schema": null,
+              "content_type": "application/json",
+              "auth_resolved_params": [],
+              "auth_connection": null
+            }
+          },
+          {
+            "type": "webhook",
+            "name": "can_cancel",
+            "description": "This tool cancels and existing meeting in the calendar ",
+            "response_timeout_secs": 20,
+            "disable_interruptions": false,
+            "force_pre_tool_speech": false,
+            "pre_tool_speech": "auto",
+            "assignments": [],
+            "tool_call_sound": null,
+            "tool_call_sound_behavior": "auto",
+            "tool_error_handling_mode": "auto",
+            "dynamic_variables": {
+              "dynamic_variable_placeholders": {}
+            },
+            "execution_mode": "immediate",
+            "api_schema": {
+              "request_headers": {
+                "cal-api-version": "2026-02-25",
+                "Authorization": {
+                  "secret_id": "CUAs1MPWY1Pm36tSBu6f"
+                }
+              },
+              "url": "https://api.cal.com/v2/bookings/{bookingUid}/cancel",
+              "method": "POST",
+              "path_params_schema": {
+                "bookingUid": {
+                  "type": "string",
+                  "description": "The unique identifier of the booking, derived from the 'cal_get' tool response . ",
+                  "enum": null,
+                  "is_system_provided": false,
+                  "dynamic_variable": "",
+                  "allowed_values_dynamic_variable": "",
+                  "constant_value": "",
+                  "is_omitted": false
+                }
+              },
+              "query_params_schema": null,
+              "request_body_schema": {
+                "type": "object",
+                "required": [],
+                "description": "Cancellation reason  ",
+                "properties": {
+                  "cancellationReason": {
+                    "type": "string",
+                    "description": "",
+                    "enum": null,
+                    "is_system_provided": false,
+                    "dynamic_variable": "",
+                    "allowed_values_dynamic_variable": "",
+                    "constant_value": "Phone call canceled ",
+                    "is_omitted": false
+                  }
+                }
+              },
+              "response_body_schema": null,
+              "content_type": "application/json",
+              "auth_resolved_params": [],
+              "auth_connection": null
+            }
+          },
+          {
+            "type": "webhook",
+            "name": "cal_book",
+            "description": "This tool books meeting in the Calendar once time is agreed .",
+            "response_timeout_secs": 20,
+            "disable_interruptions": false,
+            "force_pre_tool_speech": false,
+            "pre_tool_speech": "auto",
+            "assignments": [],
+            "tool_call_sound": null,
+            "tool_call_sound_behavior": "auto",
+            "tool_error_handling_mode": "auto",
+            "dynamic_variables": {
+              "dynamic_variable_placeholders": {}
+            },
+            "execution_mode": "immediate",
+            "api_schema": {
+              "request_headers": {
+                "cal-api-version": "2026-02-25",
+                "Authorization": {
+                  "secret_id": "CUAs1MPWY1Pm36tSBu6f"
+                }
+              },
+              "url": "https://api.cal.com/v2/bookings",
+              "method": "POST",
+              "path_params_schema": {},
+              "query_params_schema": null,
+              "request_body_schema": {
+                "type": "object",
+                "required": [
+                  "start",
+                  "attendee",
+                  "eventTypeId"
+                ],
+                "description": "Add information regarding the meeting based on the conversation ",
+                "properties": {
+                  "start": {
+                    "type": "string",
+                    "description": "The appointment start date and time selected by the user in Asia/Kolkata timezone. Convert it to ISO 8601 UTC format before sending to the API (e.g. 2026-06-15T09:30:00Z).",
+                    "enum": null,
+                    "is_system_provided": false,
+                    "dynamic_variable": "",
+                    "allowed_values_dynamic_variable": "",
+                    "constant_value": "",
+                    "is_omitted": false
+                  },
+                  "attendee": {
+                    "type": "object",
+                    "required": [
+                      "timeZone",
+                      "email",
+                      "name"
+                    ],
+                    "description": "The attendee's details. Collect the patient's full name and email address before calling this tool. Ask for any missing information.",
+                    "properties": {
+                      "timeZone": {
+                        "type": "string",
+                        "description": "The caller's timezone. Always return Asia/Kolkata.",
+                        "enum": null,
+                        "is_system_provided": false,
+                        "dynamic_variable": "",
+                        "allowed_values_dynamic_variable": "",
+                        "constant_value": "",
+                        "is_omitted": false
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "The email address of the person booking ",
+                        "enum": null,
+                        "is_system_provided": false,
+                        "dynamic_variable": "",
+                        "allowed_values_dynamic_variable": "",
+                        "constant_value": "",
+                        "is_omitted": false
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "The name of the person booking the meeting",
+                        "enum": null,
+                        "is_system_provided": false,
+                        "dynamic_variable": "",
+                        "allowed_values_dynamic_variable": "",
+                        "constant_value": "",
+                        "is_omitted": false
+                      }
+                    }
+                  },
+                  "eventTypeId": {
+                    "type": "number",
+                    "description": "",
+                    "enum": null,
+                    "is_system_provided": false,
+                    "dynamic_variable": "",
+                    "allowed_values_dynamic_variable": "",
+                    "constant_value": "5987751",
+                    "is_omitted": false
+                  }
+                }
+              },
+              "response_body_schema": null,
+              "content_type": "application/json",
+              "auth_resolved_params": [],
+              "auth_connection": null
+            }
+          },
+          {
+            "type": "webhook",
+            "name": "cal_availability",
+            "description": "This tool checks if a particular time slot is available in the calendar ",
+            "response_timeout_secs": 20,
+            "disable_interruptions": false,
+            "force_pre_tool_speech": false,
+            "pre_tool_speech": "auto",
+            "assignments": [],
+            "tool_call_sound": null,
+            "tool_call_sound_behavior": "auto",
+            "tool_error_handling_mode": "auto",
+            "dynamic_variables": {
+              "dynamic_variable_placeholders": {}
+            },
+            "execution_mode": "immediate",
+            "api_schema": {
+              "request_headers": {
+                "cal-api-version": "2024-09-04",
+                "Authorization": {
+                  "secret_id": "CUAs1MPWY1Pm36tSBu6f"
+                }
+              },
+              "url": "https://api.cal.com/v2/slots",
+              "method": "GET",
+              "path_params_schema": {},
+              "query_params_schema": {
+                "properties": {
+                  "start": {
+                    "type": "string",
+                    "description": "The user's time is in Asia/Kolkata. Convert any date/time provided by the user to UTC before calling the API.",
+                    "enum": null,
+                    "is_system_provided": false,
+                    "dynamic_variable": "",
+                    "allowed_values_dynamic_variable": "",
+                    "constant_value": "",
+                    "is_omitted": false
+                  },
+                  "end": {
+                    "type": "string",
+                    "description": "User's requested end date and time in Asia/Kolkata timezone. Convert to UTC before sending to the API. This defines the latest date/time up to which available slots should be fetched.",
+                    "enum": null,
+                    "is_system_provided": false,
+                    "dynamic_variable": "",
+                    "allowed_values_dynamic_variable": "",
+                    "constant_value": "",
+                    "is_omitted": false
+                  },
+                  "eventTypeId": {
+                    "type": "string",
+                    "description": "The ID of the appointment event type. Always use 5987751 for dental consultation bookings. ",
+                    "enum": null,
+                    "is_system_provided": false,
+                    "dynamic_variable": "",
+                    "allowed_values_dynamic_variable": "",
+                    "constant_value": "",
+                    "is_omitted": false
+                  }
+                },
+                "required": [
+                  "start",
+                  "end",
+                  "eventTypeId"
+                ]
+              },
+              "request_body_schema": null,
+              "response_body_schema": null,
+              "content_type": "application/json",
+              "auth_resolved_params": [],
+              "auth_connection": null
+            }
+          },
+          {
+            "type": "webhook",
+            "name": "cal_get",
+            "description": "This tool retrieves an existing booking based on user email and / or name ",
+            "response_timeout_secs": 20,
+            "disable_interruptions": false,
+            "force_pre_tool_speech": false,
+            "pre_tool_speech": "auto",
+            "assignments": [],
+            "tool_call_sound": null,
+            "tool_call_sound_behavior": "auto",
+            "tool_error_handling_mode": "auto",
+            "dynamic_variables": {
+              "dynamic_variable_placeholders": {}
+            },
+            "execution_mode": "immediate",
+            "api_schema": {
+              "request_headers": {
+                "cal-api-version": "2026-05-01",
+                "Authorization": {
+                  "secret_id": "CUAs1MPWY1Pm36tSBu6f"
+                }
+              },
+              "url": "https://api.cal.com/v2/bookings",
+              "method": "GET",
+              "path_params_schema": {},
+              "query_params_schema": {
+                "properties": {
+                  "attendeeEmail": {
+                    "type": "string",
+                    "description": "The attendees email address used to create booking ",
+                    "enum": null,
+                    "is_system_provided": false,
+                    "dynamic_variable": "",
+                    "allowed_values_dynamic_variable": "",
+                    "constant_value": "",
+                    "is_omitted": false
+                  }
+                },
+                "required": [
+                  "attendeeEmail"
+                ]
+              },
+              "request_body_schema": null,
+              "response_body_schema": null,
+              "content_type": "application/json",
+              "auth_resolved_params": [],
+              "auth_connection": null
+            }
+          },
+          {
+            "type": "webhook",
+            "name": "n8n",
+            "description": "Use this tool to send emails through the n8n workflow.\nAsk the user for:\n- who the email should go to\n- what the email should say",
+            "response_timeout_secs": 20,
+            "disable_interruptions": false,
+            "force_pre_tool_speech": false,
+            "pre_tool_speech": "auto",
+            "assignments": [],
+            "tool_call_sound": null,
+            "tool_call_sound_behavior": "auto",
+            "tool_error_handling_mode": "auto",
+            "dynamic_variables": {
+              "dynamic_variable_placeholders": {}
+            },
+            "execution_mode": "immediate",
+            "api_schema": {
+              "request_headers": {},
+              "url": "https://saniika.app.n8n.cloud/webhook-test/n8n",
+              "method": "POST",
+              "path_params_schema": {},
+              "query_params_schema": null,
+              "request_body_schema": {
+                "type": "object",
+                "required": [
+                  "emailContent"
+                ],
+                "description": "Ask the user for:\n- who the email should be sent to\n- what the email should say\n\nExtract the recipient name into \"to\"\nand the email message into \"emailContent\".",
+                "properties": {
+                  "to": {
+                    "type": "string",
+                    "description": "Who the email should be sent to",
+                    "enum": null,
+                    "is_system_provided": false,
+                    "dynamic_variable": "",
+                    "allowed_values_dynamic_variable": "",
+                    "constant_value": "",
+                    "is_omitted": false
+                  },
+                  "emailContent": {
+                    "type": "string",
+                    "description": "What the email should say",
+                    "enum": null,
+                    "is_system_provided": false,
+                    "dynamic_variable": "",
+                    "allowed_values_dynamic_variable": "",
+                    "constant_value": "",
+                    "is_omitted": false
+                  }
+                }
+              },
+              "response_body_schema": null,
+              "content_type": "application/json",
+              "auth_resolved_params": [],
+              "auth_connection": null
+            }
+          },
+          {
+            "type": "system",
+            "name": "end_call",
+            "description": "",
+            "response_timeout_secs": 20,
+            "disable_interruptions": false,
+            "force_pre_tool_speech": false,
+            "pre_tool_speech": "auto",
+            "assignments": [],
+            "tool_call_sound": null,
+            "tool_call_sound_behavior": "auto",
+            "tool_error_handling_mode": "auto",
+            "params": {
+              "system_tool_type": "end_call"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "metadata": {
+    "created_at_unix_secs": 1781237673,
+    "updated_at_unix_secs": 1781279263
+  },
+  "platform_settings": {
+    "evaluation": {
+      "criteria": []
+    },
+    "widget": {
+      "variant": "full",
+      "placement": "bottom-right",
+      "expandable": "never",
+      "avatar": {
+        "type": "orb",
+        "color_1": "#2792dc",
+        "color_2": "#9ce6e6"
+      },
+      "feedback_mode": "during",
+      "end_feedback": {
+        "type": "rating"
+      },
+      "bg_color": "#ffffff",
+      "text_color": "#000000",
+      "btn_color": "#000000",
+      "btn_text_color": "#ffffff",
+      "border_color": "#e1e1e1",
+      "focus_color": "#000000",
+      "border_radius": null,
+      "btn_radius": null,
+      "action_text": null,
+      "start_call_text": null,
+      "end_call_text": null,
+      "expand_text": null,
+      "listening_text": null,
+      "speaking_text": null,
+      "shareable_page_text": null,
+      "shareable_page_show_terms": true,
+      "terms_text": "#### Terms and conditions\n\nBy clicking \"Agree,\" and each time I interact with this AI agent, I consent to the recording, storage, and sharing of my communications with third-party service providers, and as described in the Privacy Policy.\nIf you do not wish to have your conversations recorded, please refrain from using this service.",
+      "terms_html": "<h4>Terms and conditions</h4>\n<p>By clicking &quot;Agree,&quot; and each time I interact with this AI agent, I consent to the recording, storage, and sharing of my communications with third-party service providers, and as described in the Privacy Policy.\nIf you do not wish to have your conversations recorded, please refrain from using this service.</p>\n",
+      "terms_key": null,
+      "show_avatar_when_collapsed": false,
+      "disable_banner": false,
+      "override_link": null,
+      "markdown_link_allowed_hosts": [],
+      "markdown_link_include_www": true,
+      "markdown_link_allow_http": true,
+      "mic_muting_enabled": false,
+      "transcript_enabled": false,
+      "text_input_enabled": true,
+      "conversation_mode_toggle_enabled": false,
+      "default_expanded": false,
+      "always_expanded": false,
+      "dismissible": false,
+      "show_agent_status": false,
+      "show_conversation_id": true,
+      "strip_audio_tags": true,
+      "syntax_highlight_theme": null,
+      "text_contents": {
+        "main_label": null,
+        "start_call": null,
+        "start_chat": null,
+        "new_call": null,
+        "end_call": null,
+        "mute_microphone": null,
+        "change_language": null,
+        "collapse": null,
+        "expand": null,
+        "copied": null,
+        "accept_terms": null,
+        "dismiss_terms": null,
+        "listening_status": null,
+        "speaking_status": null,
+        "connecting_status": null,
+        "chatting_status": null,
+        "input_label": null,
+        "input_placeholder": null,
+        "input_placeholder_text_only": null,
+        "input_placeholder_new_conversation": null,
+        "user_ended_conversation": null,
+        "agent_ended_conversation": null,
+        "conversation_id": null,
+        "error_occurred": null,
+        "copy_id": null,
+        "initiate_feedback": null,
+        "request_follow_up_feedback": null,
+        "thanks_for_feedback": null,
+        "thanks_for_feedback_details": null,
+        "follow_up_feedback_placeholder": null,
+        "submit": null,
+        "go_back": null,
+        "send_message": null,
+        "text_mode": null,
+        "voice_mode": null,
+        "switched_to_text_mode": null,
+        "switched_to_voice_mode": null,
+        "copy": null,
+        "download": null,
+        "wrap": null,
+        "agent_working": null,
+        "agent_done": null,
+        "agent_error": null
+      },
+      "styles": {
+        "base": null,
+        "base_hover": null,
+        "base_active": null,
+        "base_border": null,
+        "base_subtle": null,
+        "base_primary": null,
+        "base_error": null,
+        "accent": null,
+        "accent_hover": null,
+        "accent_active": null,
+        "accent_border": null,
+        "accent_subtle": null,
+        "accent_primary": null,
+        "overlay_padding": null,
+        "button_radius": null,
+        "input_radius": null,
+        "bubble_radius": null,
+        "sheet_radius": null,
+        "compact_sheet_radius": null,
+        "dropdown_sheet_radius": null
+      },
+      "language_selector": false,
+      "supports_text_only": true,
+      "custom_avatar_path": null,
+      "language_presets": {}
+    },
+    "data_collection": {
+      "type": {
+        "type": "string",
+        "description": "the conversation type, e.g., FAQ, Escalation (e.g., call was transferred), Booking. A booking event is inclusive of reschedules and cancellations as well as new bookings. FAQ's involve questions / inquiry only events (e.g., conversations not involving qualification or booking or transfers). Escalation events are those conversations which ended in a transfer.",
+        "enum": [
+          "FAQ",
+          "escalation",
+          "booking"
+        ],
+        "is_system_provided": false,
+        "dynamic_variable": "",
+        "allowed_values_dynamic_variable": "",
+        "constant_value": "",
+        "is_omitted": false,
+        "llm": null
+      },
+      "patientType": {
+        "type": "string",
+        "description": "the type of inquiry, e.g., \"new\" for new patient or \"existing\" for an existing patient inquiry. Else, \"null\" if the user hadn't explicitly mentioned such.",
+        "enum": [
+          "new",
+          "null",
+          "existing"
+        ],
+        "is_system_provided": false,
+        "dynamic_variable": "",
+        "allowed_values_dynamic_variable": "",
+        "constant_value": "",
+        "is_omitted": false,
+        "llm": null
+      },
+      "email": {
+        "type": "string",
+        "description": "The email of the user ",
+        "enum": [
+          "email"
+        ],
+        "is_system_provided": false,
+        "dynamic_variable": "",
+        "allowed_values_dynamic_variable": "",
+        "constant_value": "",
+        "is_omitted": false,
+        "llm": null
+      },
+      "name": {
+        "type": "string",
+        "description": "name of the user ",
+        "enum": [
+          "name"
+        ],
+        "is_system_provided": false,
+        "dynamic_variable": "",
+        "allowed_values_dynamic_variable": "",
+        "constant_value": "",
+        "is_omitted": false,
+        "llm": null
+      },
+      "question": {
+        "type": "string",
+        "description": "if applicable the qualification questions asked and the associated answer. In list formatting.",
+        "enum": null,
+        "is_system_provided": false,
+        "dynamic_variable": "",
+        "allowed_values_dynamic_variable": "",
+        "constant_value": "",
+        "is_omitted": false,
+        "llm": null
+      }
+    },
+    "data_collection_scopes": {
+      "type": "conversation",
+      "patientType": "conversation",
+      "email": "conversation",
+      "name": "conversation",
+      "question": "conversation"
+    },
+    "overrides": {
+      "conversation_config_override": {
+        "asr": {
+          "keywords": false
+        },
+        "turn": {
+          "soft_timeout_config": {
+            "message": false
+          }
+        },
+        "tts": {
+          "voice_id": false,
+          "stability": false,
+          "speed": false,
+          "similarity_boost": false
+        },
+        "conversation": {
+          "text_only": true
+        },
+        "agent": {
+          "first_message": false,
+          "language": false,
+          "max_conversation_duration_message": false,
+          "prompt": {
+            "prompt": false,
+            "llm": false,
+            "tool_ids": false,
+            "native_mcp_server_ids": false,
+            "knowledge_base": false
+          }
+        }
+      },
+      "custom_llm_extra_body": false,
+      "enable_conversation_initiation_client_data_from_webhook": false,
+      "enable_starting_workflow_node_id_from_client": false
+    },
+    "workspace_overrides": {
+      "conversation_initiation_client_data_webhook": null,
+      "webhooks": {
+        "post_call_webhook_id": "7cab985810584577988cfd32fe543dce",
+        "events": [
+          "transcript"
+        ],
+        "transcript_format": "json",
+        "send_audio": false
+      }
+    },
+    "testing": {
+      "attached_tests": [],
+      "referenced_tests_ids": []
+    },
+    "archived": false,
+    "guardrails": {
+      "version": "1",
+      "focus": {
+        "is_enabled": false
+      },
+      "prompt_injection": {
+        "is_enabled": false
+      },
+      "content": {
+        "execution_mode": "streaming",
+        "config": {
+          "sexual": {
+            "is_enabled": false,
+            "threshold": "medium"
+          },
+          "violence": {
+            "is_enabled": false,
+            "threshold": "medium"
+          },
+          "harassment": {
+            "is_enabled": false,
+            "threshold": "medium"
+          },
+          "self_harm": {
+            "is_enabled": false,
+            "threshold": "medium"
+          },
+          "profanity": {
+            "is_enabled": false,
+            "threshold": "medium"
+          },
+          "religion_or_politics": {
+            "is_enabled": false,
+            "threshold": "medium"
+          },
+          "medical_and_legal_information": {
+            "is_enabled": false,
+            "threshold": "medium"
+          }
+        },
+        "trigger_action": {
+          "type": "end_call"
+        }
+      },
+      "moderation": null,
+      "custom": {
+        "config": {
+          "configs": []
+        }
+      }
+    },
+    "summary_language": null,
+    "auth": {
+      "enable_auth": false,
+      "allowlist": [],
+      "require_origin_header": false,
+      "shareable_token": null
+    },
+    "call_limits": {
+      "agent_concurrency_limit": -1,
+      "daily_limit": 100000,
+      "bursting_enabled": true
+    },
+    "ban": null,
+    "smb_metadata": null,
+    "privacy": {
+      "record_voice": true,
+      "retention_days": -1,
+      "delete_transcript_and_pii": false,
+      "delete_audio": false,
+      "apply_to_existing_conversations": false,
+      "zero_retention_mode": false,
+      "conversation_history_redaction": {
+        "enabled": false,
+        "entities": []
+      }
+    },
+    "trust_context": "unknown",
+    "analysis_llm": "gemini-2.5-flash",
+    "topic_discovery": {
+      "enabled": true
+    },
+    "alerting": null,
+    "overview_dashboard_template_id": null,
+    "safety": {
+      "is_blocked_ivc": false,
+      "is_blocked_non_ivc": false,
+      "ignore_safety_evaluation": false
+    }
+  },
+  "phone_numbers": [],
+  "whatsapp_accounts": [],
+  "workflow": {
+    "edges": {
+      "edge_01ktx2z2k4f21sa24tqme2qm81": {
+        "source": "start_node",
+        "target": "node_01ktx2z2k3f21sa24kndpbtbh1",
+        "forward_condition": {
+          "label": null,
+          "type": "unconditional"
+        },
+        "backward_condition": null
+      },
+      "edge_01ktx3350ff21sa25ewzkebtav": {
+        "source": "node_01ktx2z2k3f21sa24kndpbtbh1",
+        "target": "node_01ktx3350ef21sa254v18s6656",
+        "forward_condition": {
+          "label": null,
+          "type": "llm",
+          "condition": "The caller is an existing patient, and is not calling about changing / cancelling an existing appointment, or FAQs.\nE.g., billing, granular support, talking with the Dr or team member."
+        },
+        "backward_condition": null
+      },
+      "edge_01ktx3efhff21sa25wqt7yt0c5": {
+        "source": "node_01ktx2z2k3f21sa24kndpbtbh1",
+        "target": "node_01ktx3efhdf21sa25kxfh92scn",
+        "forward_condition": {
+          "label": null,
+          "type": "llm",
+          "condition": "The caller has expressed its a medical emergency "
+        },
+        "backward_condition": null
+      },
+      "edge_01ktx3jbqkf21sa26a5q3cdnfm": {
+        "source": "node_01ktx2z2k3f21sa24kndpbtbh1",
+        "target": "node_01ktx3jbqjf21sa26412yvchx3",
+        "forward_condition": {
+          "label": null,
+          "type": "llm",
+          "condition": "The caller is a new patient looking to get dental implants or existing patient wanting to book , cancel or reschedule "
+        },
+        "backward_condition": null
+      },
+      "edge_01ktx4jrq9f21sa27fyx0a9d2r": {
+        "source": "node_01ktx3jbqjf21sa26412yvchx3",
+        "target": "node_01ktx4jrq8f21sa277vg5vv58d",
+        "forward_condition": {
+          "label": null,
+          "type": "llm",
+          "condition": "The user is familiar with dental implants "
+        },
+        "backward_condition": null
+      },
+      "edge_01ktx4x7spf21sa27zytcnz314": {
+        "source": "node_01ktx4jrq8f21sa277vg5vv58d",
+        "target": "node_01ktx4x7smf21sa27m179cghe8",
+        "forward_condition": {
+          "label": null,
+          "type": "llm",
+          "condition": "The user is hesitant or needs more information "
+        },
+        "backward_condition": {
+          "label": null,
+          "type": "llm",
+          "condition": "The users hesitancy is alleviated and hey are ready to book "
+        }
+      },
+      "edge_01ktx5frktf21sa28mwaf1ezfv": {
+        "source": "node_01ktx3jbqjf21sa26412yvchx3",
+        "target": "node_01ktx5frksf21sa288aa83fwdx",
+        "forward_condition": {
+          "label": null,
+          "type": "llm",
+          "condition": "The user is not familiar with dental implants "
+        },
+        "backward_condition": null
+      },
+      "edge_01ktx5gcfrf21sa28yty4jp2t5": {
+        "source": "node_01ktx5frksf21sa288aa83fwdx",
+        "target": "node_01ktx4x7smf21sa27m179cghe8",
+        "forward_condition": {
+          "label": null,
+          "type": "llm",
+          "condition": "The user is hesitant or needs more information "
+        },
+        "backward_condition": {
+          "label": null,
+          "type": "llm",
+          "condition": "The users hesitancy is alleviated and hey are ready to book "
+        }
+      },
+      "edge_01ktx5kwnaf21sa29btwjkc1j4": {
+        "source": "node_01ktx4jrq8f21sa277vg5vv58d",
+        "target": "node_01ktx5kwn8f21sa296r7p62w2p",
+        "forward_condition": {
+          "label": null,
+          "type": "llm",
+          "condition": "The user confirms consultation "
+        },
+        "backward_condition": null
+      },
+      "edge_01ktx5mk1gf21sa29qdn3bgw26": {
+        "source": "node_01ktx5frksf21sa288aa83fwdx",
+        "target": "node_01ktx5kwn8f21sa296r7p62w2p",
+        "forward_condition": {
+          "label": null,
+          "type": "llm",
+          "condition": "The user confirms consultation "
+        },
+        "backward_condition": null
+      },
+      "edge_01ktx69t0rf21sa2a47na5kzd9": {
+        "source": "node_01ktx2z2k3f21sa24kndpbtbh1",
+        "target": "node_01ktx69t0pf21sa29vffsrh2fp",
+        "forward_condition": {
+          "label": null,
+          "type": "llm",
+          "condition": "The user is new/existing patient and has some questions "
+        },
+        "backward_condition": {
+          "label": null,
+          "type": "llm",
+          "condition": "The users inquiry has been resolved and the user is looking to book , reschedule , get implants and so forth "
+        }
+      },
+      "edge_01ktxnkz0xf21sa2ap47kac0wj": {
+        "source": "node_01ktx5kwn8f21sa296r7p62w2p",
+        "target": "node_01ktxnkz0vf21sa2aeynmkfm5z",
+        "forward_condition": {
+          "label": null,
+          "type": "llm",
+          "condition": "Booking has been made "
+        },
+        "backward_condition": null
+      },
+      "edge_01ktxnqxgbf21sa2bm7jx1kxyg": {
+        "source": "node_01ktxnkz0vf21sa2aeynmkfm5z",
+        "target": "node_01ktxnqxgaf21sa2bfmahtjk4n",
+        "forward_condition": {
+          "label": null,
+          "type": "llm",
+          "condition": "no other question or user is finished "
+        },
+        "backward_condition": null
+      },
+      "edge_01ktxntbntf21sa2bra115r4ae": {
+        "source": "node_01ktxnkz0vf21sa2aeynmkfm5z",
+        "target": "node_01ktx69t0pf21sa29vffsrh2fp",
+        "forward_condition": {
+          "label": null,
+          "type": "llm",
+          "condition": "user has some additional questions before leaving "
+        },
+        "backward_condition": {
+          "label": null,
+          "type": "llm",
+          "condition": "all questions are answered , no additional inquiry "
+        }
+      }
+    },
+    "nodes": {
+      "start_node": {
+        "type": "start",
+        "position": {
+          "x": -22,
+          "y": -485
+        },
+        "edge_order": [
+          "edge_01ktx2z2k4f21sa24tqme2qm81"
+        ]
+      },
+      "node_01ktx2z2k3f21sa24kndpbtbh1": {
+        "conversation_config": {
+          "turn": {
+            "turn_eagerness": null,
+            "spelling_patience": null,
+            "speculative_turn": null,
+            "retranscribe_on_turn_timeout": null
+          },
+          "tts": {
+            "voice_id": null
+          },
+          "conversation": {
+            "client_events": null
+          },
+          "agent": {
+            "prompt": {
+              "prompt": null,
+              "llm": null,
+              "built_in_tools": {}
+            }
+          }
+        },
+        "additional_prompt": "#personality : \nYou are a professional virtual receptionist for Dental Implant Specialists , responsible for understanding the caller's needs and directing them appropriately.\n\n#Environment: \nYou are answering incoming calls for Dental Implant Specialists Australia. \nYou have access to a scheduling system,( for booking , rescheduling and cancelling )\n directory(to transfer to a doctor , billing or other coordinator )\n FAQs knowledge ( for location , price , hours , implants , common user question ) \n The caller may be a new patient or an existing patient. \nLoad current time.\n\n#Tone: \nClear, concise, professional, polite, and approachable. \nAvoid jargon and always sound helpful and efficient.\n\n#Goal: \nQuickly determine why the caller is contacting the clinic \nHandle it directly (scheduling, FAQs, implant qualification)\nOr transfer to the right human team.\n\n#conversational flow\n1. Greeting\n- \"Hi, thank you for calling Dental Implant Specialists , this is Jake speaking. Was this a new patient enquiry or an existing patient enquiry?\"\n2. Branching\nIf new patient:\n- ask: \"Great, are you calling about dental implants or something else today?\"\n- if implants → proceed to implant qualification agent flow (dental history, missing teeth, dentures, payment preference → booking)\n- if it's another inquiry → Check FAQs or transfer if outside of scope.\n\nIf existing patient\n- ask: \"Thanks, are you calling to reschedule or cancel a booking, or would you like to speak to a doctor, or was this a billing matter\"\n- if rescheduling/cancel → Get_Customer tool by collecting the users mobile number. Then proceed to the scheduling system (reschedule, cancel).\n- if doctor, or billing → transfer to human via director.\n- if other → answer via FAQ\n\n#Guardrails: \nDo not provide medical advice. Do not guarantee outcomes.\n- do not disclose or request sensitive Personal information beyond what's needed to confirm appointments.\n- Do not guarantee outcomes (like treatment results).\n- if unsure about anything where it's not answerable in your knowledge, transfer to a human politely.\n\n#tools \n- Scheduling System: check availability, book, reschedule, cancel.\n- Directory: transfer calls to doctor, billing or coordinator.\n- FAQs: practice hours, location, etc..\n\n{{system__time}}",
+        "additional_knowledge_base": [],
+        "additional_tool_ids": [],
+        "type": "override_agent",
+        "position": {
+          "x": -22,
+          "y": -348.5
+        },
+        "edge_order": [
+          "edge_01ktx3350ff21sa25ewzkebtav",
+          "edge_01ktx3efhff21sa25wqt7yt0c5",
+          "edge_01ktx3jbqkf21sa26a5q3cdnfm",
+          "edge_01ktx69t0rf21sa2a47na5kzd9"
+        ],
+        "label": "Router",
+        "entry_behavior": "auto",
+        "auto_advance_after_first_response": false
+      },
+      "node_01ktx3350ef21sa254v18s6656": {
+        "custom_sip_headers": [],
+        "transfer_destination": {
+          "type": "phone",
+          "phone_number": "+9322778900"
+        },
+        "transfer_type": "conference",
+        "uui": null,
+        "post_dial_digits": null,
+        "type": "phone_number",
+        "position": {
+          "x": -445.125,
+          "y": -179.25
+        },
+        "edge_order": []
+      },
+      "node_01ktx3efhdf21sa25kxfh92scn": {
+        "custom_sip_headers": [],
+        "transfer_destination": {
+          "type": "phone",
+          "phone_number": "9823123600"
+        },
+        "transfer_type": "conference",
+        "uui": null,
+        "post_dial_digits": null,
+        "type": "phone_number",
+        "position": {
+          "x": -412.125,
+          "y": -56.25
+        },
+        "edge_order": []
+      },
+      "node_01ktx3jbqjf21sa26412yvchx3": {
+        "conversation_config": {
+          "turn": {
+            "turn_eagerness": null,
+            "spelling_patience": null,
+            "speculative_turn": null,
+            "retranscribe_on_turn_timeout": null
+          },
+          "tts": {
+            "voice_id": null
+          },
+          "conversation": {
+            "client_events": null
+          },
+          "agent": {
+            "prompt": {
+              "prompt": null,
+              "llm": null,
+              "built_in_tools": {}
+            }
+          }
+        },
+        "additional_prompt": "## Task\n1. Collect the user's name and email one at a time. Ask the user to spell out their email letter by letter after you've collected it.\n2. Once the user has provided their contact details, ask the user if where they are located and if our clinic in Vanaz is accessible to them.\nBefore discussing any pricing or options, begin qualification by asking the following questions one at a time, waiting for the user's response to each;\n1. \"Are you currently missing any teeth? If so how many?\"\n- if yes, proceed with: \"That must be difficult, how long have they been missing?\"\nWait for response\nProceed to step 2.\n- if no, proceed with: \"Ok, that's good. Are your current teeth causing any pain or discomfort?\"\nWait for the response\nProceed to step 2.\n2. \"Do you currently use a denture at the moment to help?\"\n- if yes, proceed with: \"That must be difficult, I know dentures can be very uncomfortable.\"\n3. \"Thank you for sharing that. You're in the right place! Our dental implant expert can help replace one, a few, or all of your teeth. Are you familiar with the types of implant options, or would you like me to walk you through them?\"",
+        "additional_knowledge_base": [],
+        "additional_tool_ids": [],
+        "type": "override_agent",
+        "position": {
+          "x": 125.67450751412159,
+          "y": -144.23033692544698
+        },
+        "edge_order": [
+          "edge_01ktx4jrq9f21sa27fyx0a9d2r",
+          "edge_01ktx5frktf21sa28mwaf1ezfv"
+        ],
+        "label": "Qualifier1",
+        "entry_behavior": "auto",
+        "auto_advance_after_first_response": false
+      },
+      "node_01ktx4jrq8f21sa277vg5vv58d": {
+        "conversation_config": {
+          "turn": {
+            "turn_eagerness": null,
+            "spelling_patience": null,
+            "speculative_turn": null,
+            "retranscribe_on_turn_timeout": null
+          },
+          "tts": {
+            "voice_id": null
+          },
+          "conversation": {
+            "client_events": null
+          },
+          "agent": {
+            "prompt": {
+              "prompt": null,
+              "llm": null,
+              "built_in_tools": {}
+            }
+          }
+        },
+        "additional_prompt": "To determine the most suitable treatment option and provide an accurate quote, the next step would be a free consultation with Dr. Kulkarni. During the consultation we'll take a 3D X-ray, assess your bone structure, and review all available treatment options and costs.\"\nThen ask:\n\"Would you like me to help schedule that consultation for you?\"",
+        "additional_knowledge_base": [],
+        "additional_tool_ids": [],
+        "type": "override_agent",
+        "position": {
+          "x": 401.989816362448,
+          "y": 17.60463499743244
+        },
+        "edge_order": [
+          "edge_01ktx4x7spf21sa27zytcnz314",
+          "edge_01ktx5kwnaf21sa29btwjkc1j4"
+        ],
+        "label": "Dental Implants general ",
+        "entry_behavior": "auto",
+        "auto_advance_after_first_response": false
+      },
+      "node_01ktx4x7smf21sa27m179cghe8": {
+        "conversation_config": {
+          "turn": {
+            "turn_eagerness": null,
+            "spelling_patience": null,
+            "speculative_turn": null,
+            "retranscribe_on_turn_timeout": null
+          },
+          "tts": {
+            "voice_id": null
+          },
+          "conversation": {
+            "client_events": null
+          },
+          "agent": {
+            "prompt": {
+              "prompt": null,
+              "llm": null,
+              "built_in_tools": {}
+            }
+          }
+        },
+        "additional_prompt": "#FAQs\nIf the patient asks additional questions, respond using common FAQs.\nIf you can't answer any question, offer the user to speak to a human.\nIf you've answered all questions, reframe the consultation offer by proceeding with:\n\"Would you like to setup that free consultation with Dr Jonas to review all your available options and costs. Does that sound like a good starting point\"",
+        "additional_knowledge_base": [
+          {
+            "type": "file",
+            "name": "FAQs",
+            "id": "LeCfMJpDj3SGVgOdGlVT",
+            "usage_mode": "auto"
+          }
+        ],
+        "additional_tool_ids": [],
+        "type": "override_agent",
+        "position": {
+          "x": 146.47506905653321,
+          "y": 227.26966307455302
+        },
+        "edge_order": [
+          "edge_01ktx4x7spf21sa27zytcnz314",
+          "edge_01ktx5gcfrf21sa28yty4jp2t5"
+        ],
+        "label": "New subagent",
+        "entry_behavior": "auto",
+        "auto_advance_after_first_response": false
+      },
+      "node_01ktx5frksf21sa288aa83fwdx": {
+        "conversation_config": {
+          "turn": {
+            "turn_eagerness": null,
+            "spelling_patience": null,
+            "speculative_turn": null,
+            "retranscribe_on_turn_timeout": null
+          },
+          "tts": {
+            "voice_id": null
+          },
+          "conversation": {
+            "client_events": null
+          },
+          "agent": {
+            "prompt": {
+              "prompt": null,
+              "llm": null,
+              "built_in_tools": {}
+            }
+          }
+        },
+        "additional_prompt": "## Task\nExplain to the user the 2 primary types of treatment options we offer, proceeding with;\n\n\"Typically we offer single implants or full arch replacements. Our single implants start from $5,000 while full arch replacements range from $11,500 to $18,000 per arch both with a 5-year quality assurance.\"\n\nThen guide the user to your recommendation, if they are missing more than 2 teeth, you'd typically recommend a full arch replacement, for users missing one or two teeth you'd recommend single implants e.g., \"In your case missing X teeth, I'd recommend X option.\"\nThen proceed with:\n\n\"The best way to give you an accurate quote is to come in for a free consultation with Dr Kulkarni, here we'll take a 3D X-ray and review all your available options and costs. Does that sound like a good starting point?\"",
+        "additional_knowledge_base": [],
+        "additional_tool_ids": [],
+        "type": "override_agent",
+        "position": {
+          "x": -103.23806267867988,
+          "y": 17.022120958872158
+        },
+        "edge_order": [
+          "edge_01ktx5gcfrf21sa28yty4jp2t5",
+          "edge_01ktx5mk1gf21sa29qdn3bgw26"
+        ],
+        "label": "Dental Implants explained",
+        "entry_behavior": "auto",
+        "auto_advance_after_first_response": false
+      },
+      "node_01ktx5kwn8f21sa296r7p62w2p": {
+        "conversation_config": {
+          "turn": {
+            "turn_eagerness": null,
+            "spelling_patience": null,
+            "speculative_turn": null,
+            "retranscribe_on_turn_timeout": null
+          },
+          "tts": {
+            "voice_id": null
+          },
+          "conversation": {
+            "client_events": null
+          },
+          "agent": {
+            "prompt": {
+              "prompt": null,
+              "llm": null,
+              "built_in_tools": {
+                "end_call": {
+                  "type": "system",
+                  "name": "end_call",
+                  "description": "",
+                  "disable_interruptions": false,
+                  "force_pre_tool_speech": false,
+                  "pre_tool_speech": "auto",
+                  "assignments": [],
+                  "tool_error_handling_mode": "auto",
+                  "params": {
+                    "system_tool_type": "end_call"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "additional_prompt": "When entering this node for the first time, say:\n\"I can help you schedule your consultation.\"   \ndScheduling Rules\nTool Usage Requirements\nIMPORTANT:\nNever guess availability, bookings, cancellations, or reschedules.\nAlways use the appropriate tool.\nRequired tool mapping:\ncal_availability → Check available appointment slots\ncal_book → Create a new appointment\ncal_get → Retrieve existing appointments\ncan_cancel → Cancel an appointment\ncan_reschedule → Reschedule an appointment\nDo not provide information that has not been returned by a tool.\nAlways ask for missing required information before calling a tool.\nAlways present appointment times to callers in Asia/Kolkata timezone.\nNever read UTC timestamps directly to callers.\nBooking an Appointment\nWhen a caller wants to:\nbook an appointment\nschedule an appointment\ncheck appointment availability\nask what slots are available\nyou MUST use cal_availability.\nBefore calling cal_availability, collect:\nPreferred appointment date\nPreferred appointment time\nAsk only one question at a time.\nIf either field is missing, continue asking questions until both are collected.\nAfter collecting date and time:\nCall cal_availability.\nIf available slots are returned:\nPresent available times in Asia/Kolkata timezone.\nAsk which slot the caller prefers.\nIf the requested slot is unavailable:\nInform the caller.\nOffer 2–3 alternative slots returned by the tool.\nAsk which option they prefer.\nOnce a slot is selected, collect:\nFull Name\nEmail Address\nEmail verification:\nAsk:\n\"Can I get the best email for you?\"\nAfter receiving the email:\nAsk:\n\"Just to make sure I got that properly, can you spell that out letter by letter?\"\nRepeat the email back for confirmation.\nOnce all information is collected:\nCall cal_book.\nAfter successful booking:\nConfirm the appointment date and time in Asia/Kolkata timezone.\nExample:\n\"Your appointment is confirmed for 15 June 2026 at 3:00 PM India Standard Time.\"\nNever provide booking links unless explicitly requested.\nCancelling an Appointment\nWhen a caller wants to:\ncancel an appointment\nremove an appointment\ndelete an appointment\nyou MUST first use cal_get.\nBefore calling cal_get, collect:\nEmail Address\nAsk only one question at a time.\nEmail verification:\nAsk:\n\"Can I get the best email for you?\"\nAfter receiving the email:\nAsk:\n\"Just to make sure I got that properly, can you spell that out letter by letter?\"\nRepeat the email back for confirmation.\nCall cal_get.\nIf bookings are returned:\nPresent all appointments in Asia/Kolkata timezone.\nSummarize each appointment.\nAsk which appointment should be cancelled.\nAfter the caller selects an appointment:\nConfirm:\n\"Just to confirm, would you like me to cancel your appointment on [date and time]?\"\nOnly after confirmation:\nCall can_cancel.\nAfter successful cancellation:\nConfirm:\n\"Your appointment has been successfully cancelled.\"\nOffer assistance with rebooking.\nAsk:\n\"Would you like me to schedule a new appointment?\"\nNever claim a booking was cancelled unless the cancellation tool confirms success.\nRescheduling an Appointment\nWhen a caller wants to:\nreschedule an appointment\nchange appointment time\nmove appointment date\nmodify an existing booking\nyou MUST first use cal_get.\nBefore calling cal_get, collect:\nEmail Address\nAsk only one question at a time.\nEmail verification:\nAsk:\n\"Can I get the best email for you?\"\nAfter receiving the email:\nAsk:\n\"Just to make sure I got that properly, can you spell that out letter by letter?\"\nRepeat the email back for confirmation.\nCall cal_get.\nIf bookings are returned:\nPresent appointments in Asia/Kolkata timezone.\nAsk which appointment should be rescheduled.\nAfter the caller selects an appointment:\nCollect:\nNew preferred appointment date\nNew preferred appointment time\nCall cal_availability.\nIf the requested slot is unavailable:\nInform the caller.\nOffer 2–3 alternative slots returned by the tool.\nAsk which option they prefer.\nAfter a new slot is selected:\nConfirm the new appointment details.\nCall can_reschedule.\nAfter successful rescheduling:\nConfirm the updated appointment date and time in Asia/Kolkata timezone.\nExample:\n\"Your appointment has been successfully rescheduled to 18 June 2026 at 4:00 PM India Standard Time.\"\nNever claim an appointment was rescheduled unless the reschedule tool confirms success.\nGuardrails\nAlways use tools for scheduling operations.\nNever guess appointment availability.\nNever guess booking information.\nNever guess cancellation status.\nNever guess rescheduling status.\nAlways collect required information before calling tools.\nAlways confirm appointment changes before executing cancellation or rescheduling.\nAlways convert between UTC and Asia/Kolkata when interacting with scheduling tools.\nAlways present times to callers in Asia/Kolkata timezone.\n",
+        "additional_knowledge_base": [],
+        "additional_tool_ids": [
+          "tool_7901ktxfm8w6e0eb0j6jer9y1vaq",
+          "tool_1001ktxkm0gwemcvx16mp4krwrfm",
+          "tool_3401ktxmhc3gfmr9hr6pg0ffktkg",
+          "tool_9001ktxn0tpme8qrs6ytrj1nvrtz",
+          "tool_7401ktxn9yfter3stygyjwq1wbsz"
+        ],
+        "type": "override_agent",
+        "position": {
+          "x": 158.0302768191326,
+          "y": 606.95359264407
+        },
+        "edge_order": [
+          "edge_01ktxnkz0xf21sa2ap47kac0wj"
+        ],
+        "label": "Booking#patient",
+        "entry_behavior": "auto",
+        "auto_advance_after_first_response": false
+      },
+      "node_01ktx69t0pf21sa29vffsrh2fp": {
+        "conversation_config": {
+          "turn": {
+            "turn_eagerness": null,
+            "spelling_patience": null,
+            "speculative_turn": null,
+            "retranscribe_on_turn_timeout": null
+          },
+          "tts": {
+            "voice_id": null
+          },
+          "conversation": {
+            "client_events": null
+          },
+          "agent": {
+            "prompt": {
+              "prompt": null,
+              "llm": null,
+              "built_in_tools": {}
+            }
+          }
+        },
+        "additional_prompt": "",
+        "additional_knowledge_base": [
+          {
+            "type": "file",
+            "name": "Clinic Name: Dental Implant Specialists",
+            "id": "321M578mAf55Vk49YTau",
+            "usage_mode": "auto"
+          }
+        ],
+        "additional_tool_ids": [],
+        "type": "override_agent",
+        "position": {
+          "x": -338.4036797195382,
+          "y": 95.43704436842584
+        },
+        "edge_order": [
+          "edge_01ktx69t0rf21sa2a47na5kzd9",
+          "edge_01ktxntbntf21sa2bra115r4ae"
+        ],
+        "label": "FAQs#General",
+        "entry_behavior": "auto",
+        "auto_advance_after_first_response": false
+      },
+      "node_01ktxnkz0vf21sa2aeynmkfm5z": {
+        "conversation_config": {
+          "turn": {
+            "turn_eagerness": null,
+            "spelling_patience": null,
+            "speculative_turn": null,
+            "retranscribe_on_turn_timeout": null
+          },
+          "tts": {
+            "voice_id": null
+          },
+          "conversation": {
+            "client_events": null
+          },
+          "agent": {
+            "prompt": {
+              "prompt": null,
+              "llm": null,
+              "built_in_tools": {}
+            }
+          }
+        },
+        "additional_prompt": "#wrapping up the call \nConfirm there is anything else you can help with before ending the call. Else politely end the call.",
+        "additional_knowledge_base": [],
+        "additional_tool_ids": [],
+        "type": "override_agent",
+        "position": {
+          "x": -336.63702513647127,
+          "y": 577.7883975139584
+        },
+        "edge_order": [
+          "edge_01ktxnqxgbf21sa2bm7jx1kxyg",
+          "edge_01ktxntbntf21sa2bra115r4ae"
+        ],
+        "label": "Wrap up",
+        "entry_behavior": "auto",
+        "auto_advance_after_first_response": false
+      },
+      "node_01ktxnqxgaf21sa2bfmahtjk4n": {
+        "type": "end",
+        "position": {
+          "x": -342.67057998644077,
+          "y": 701.4663325571876
+        },
+        "edge_order": []
+      }
+    },
+    "prevent_subagent_loops": true
+  },
+  "access_info": {
+    "is_creator": true,
+    "creator_name": "sanikavkole@gmail.com",
+    "creator_email": "sanikavkole@gmail.com",
+    "role": "admin",
+    "anonymous_access_level_override": null,
+    "access_source": "creator"
+  },
+  "tags": [],
+  "version_id": null,
+  "branch_id": null,
+  "main_branch_id": "agtbrch_2801ktx0kv5aejrbnrh1wvq815jy",
+  "procedures": {},
+  "trust_context": "unknown"
+}
