@@ -1,0 +1,464 @@
+{
+  "name": "ai receptionist dentist",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "sa",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        -64
+      ],
+      "id": "fa780448-fb53-4093-b023-c480468fa13c",
+      "name": "Webhook",
+      "webhookId": "8c604b85-2dca-4a2e-8944-cd780521e506"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "aea172eb-ddf1-46b9-944f-9072a4a7d146",
+              "leftValue": "={{ $json.body.data.analysis.data_collection_results.patientType.value }}",
+              "rightValue": "={{ $json.body.data.analysis.data_collection_results.patientType.value }}",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "406ca473-bb26-4ef9-b662-9e96e1895eb3",
+              "leftValue": "={{ $json.body.data.analysis.data_collection_results.patientType.value }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        208,
+        -64
+      ],
+      "id": "2a61039f-ecde-460e-96a0-1fe9aefbddcf",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Webhook').item.json.body.data.analysis.data_collection_results.patientType.value }}",
+                    "rightValue": "new",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "a4425e09-b707-4f33-8f2b-3f592431aaa2"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "new patient "
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "1c6b10e3-580d-4335-8b54-a0030b10c884",
+                    "leftValue": "={{ $('Webhook').item.json.body.data.analysis.data_collection_results.patientType.value }}",
+                    "rightValue": "existing",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "existing patient "
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "77413f98-969f-4ac0-a6d2-88118baa236f",
+                    "leftValue": "={{ $('Webhook').item.json.body.data.analysis.data_collection_results.patientType.value }}",
+                    "rightValue": "null",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "null patient "
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        -96
+      ],
+      "id": "2a9f369c-1832-43be-b05c-633c71a4b4e8",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "yymMZMsexB1wII8X",
+          "mode": "list",
+          "cachedResultName": "Dental contacts",
+          "cachedResultUrl": "/projects/HiCmjyn6aAdx1Rus/datatables/yymMZMsexB1wII8X"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $('Webhook').item.json.body.data.analysis.data_collection_results.email.value }}",
+            "Name": "={{ $('Webhook').item.json.body.data.analysis.data_collection_results.name }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        624,
+        -288
+      ],
+      "id": "775556a0-6d7e-4ce4-9909-950e042dcfff",
+      "name": "Insert contact"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "lHGHjUtpLfWvbkuI",
+          "mode": "list",
+          "cachedResultName": "Dental Interactions",
+          "cachedResultUrl": "/projects/HiCmjyn6aAdx1Rus/datatables/lHGHjUtpLfWvbkuI"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $('Webhook').item.json.body.data.analysis.data_collection_results.email }}",
+            "Transcript": "={{ $('Webhook').item.json.body.data.analysis.transcript_summary }}",
+            "Type": "={{ $('Webhook').item.json.body.data.analysis.data_collection_results.type }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Transcript",
+              "displayName": "Transcript",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Type",
+              "displayName": "Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        832,
+        -288
+      ],
+      "id": "4536a8e8-2349-4012-8ae2-6a14407db1f3",
+      "name": "Insert interaction"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "yymMZMsexB1wII8X",
+          "mode": "list",
+          "cachedResultName": "Dental contacts",
+          "cachedResultUrl": "/projects/HiCmjyn6aAdx1Rus/datatables/yymMZMsexB1wII8X"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "Email",
+              "keyValue": "={{ $('Webhook').item.json.body.data.analysis.data_collection_results.email }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        688,
+        -112
+      ],
+      "id": "14a42298-a14b-436b-a923-db0d37fce49d",
+      "name": "Get contact"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "lHGHjUtpLfWvbkuI",
+          "mode": "list",
+          "cachedResultName": "Dental Interactions",
+          "cachedResultUrl": "/projects/HiCmjyn6aAdx1Rus/datatables/lHGHjUtpLfWvbkuI"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Type": "={{ $('Webhook').item.json.body.data.analysis.data_collection_results.type }}",
+            "Email": "={{ $('Webhook').item.json.body.data.analysis.data_collection_results.email }}",
+            "Transcript": "={{ $('Webhook').item.json.body.data.analysis.transcript_summary }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Transcript",
+              "displayName": "Transcript",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Type",
+              "displayName": "Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        864,
+        -112
+      ],
+      "id": "3b86a8a4-04fd-4a9a-8256-f25222bed602",
+      "name": "Insert interaction1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        704,
+        96
+      ],
+      "id": "a46e3257-e848-4d9d-ac1f-b908f461c7f7",
+      "name": "No Operation, do nothing"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Insert contact",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get contact",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert contact": {
+      "main": [
+        [
+          {
+            "node": "Insert interaction",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get contact": {
+      "main": [
+        [
+          {
+            "node": "Insert interaction1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "4ba4c7cb-47b8-4492-9ba5-ec9ce5fb42e4",
+  "meta": {
+    "instanceId": "8e998c454b04b5421182d61937b52b11909b1853d396f3bf6256f64f1287800b"
+  },
+  "nodeGroups": [],
+  "id": "yj9JXzwyKXvBoQj7",
+  "tags": []
+}
